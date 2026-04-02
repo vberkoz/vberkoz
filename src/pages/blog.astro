@@ -3,9 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/global.css";
 import { getCollection } from "astro:content";
 import { Card } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
 import { calculateReadTime } from "@/lib/readTime";
-import { Badge } from "@/components/ui/badge";
 
 const allPosts = await getCollection("blog");
 

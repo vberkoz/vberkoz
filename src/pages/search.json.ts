@@ -9,6 +9,8 @@ const searchIndex = Object.values(allPosts).map((post: any) => ({
   // Frontmatter fields are directly accessible
   title: post.frontmatter.title,
   description: post.frontmatter.description,
+  pubDate: post.frontmatter.pubDate,
+  updatedDate: post.frontmatter.updatedDate,
   // The full markdown content is available via the rawContent method
   content: post.rawContent(),
 }));

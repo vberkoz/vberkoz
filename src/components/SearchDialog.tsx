@@ -8,8 +8,6 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
-  CommandShortcut,
 } from '@/components/ui/command';
 import { Search } from 'lucide-react';
 import Fuse from 'fuse.js';
@@ -19,14 +17,16 @@ interface SearchItem {
   title: string;
   description: string;
   url: string;
+  pubDate?: string;
+  updatedDate?: string;
 }
 
 export function SearchDialog() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [data, setData] = useState<SearchItem[]>([]);
   const [fuse, setFuse] = useState<Fuse<SearchItem> | null>(null);
   const [results, setResults] = useState<SearchItem[]>([]);
+  const [allItems, setAllItems] = useState<SearchItem[]>([]);
 
   // Define the initial links to display when the query is empty
   const initialLinks = [
@@ -54,8 +54,8 @@ export function SearchDialog() {
     const fetchData = async () => {
       try {
         const response = await fetch('/search.json');
-        const searchData = await response.json();
-        setData(searchData);
+        const searchData = (await response.json()) as SearchItem[];
+        setAllItems(searchData);
 
         const fuseOptions = {
           keys: ['title', 'description', 'url', 'content'],
@@ -70,6 +70,14 @@ export function SearchDialog() {
     };
     fetchData();
   }, []);
+
+  const recentPosts = React.useMemo(() => {
+    const items = allItems
+      .filter((item) => item.url?.includes('/posts/'))
+      .slice()
+      .sort((a, b) => (b.updatedDate || b.pubDate || '').localeCompare(a.updatedDate || a.pubDate || ''));
+    return items.slice(0, 8);
+  }, [allItems]);
 
   // Handle search query changes and perform search
   useEffect(() => {
@@ -102,20 +110,39 @@ export function SearchDialog() {
           <CommandList>
             {query === '' ? (
               // Display initial links when the query is empty
-              <CommandGroup heading="Pages">
-                {initialLinks.map((item) => (
-                  <CommandItem
-                    key={item.url}
-                    onSelect={() => {
-                      window.location.href = item.url;
-                      setOpen(false);
-                    }}
-                    className="truncate"
-                  >
-                    {item.title}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
+              <>
+                <CommandGroup heading="Pages">
+                  {initialLinks.map((item) => (
+                    <CommandItem
+                      key={item.url}
+                      onSelect={() => {
+                        window.location.href = item.url;
+                        setOpen(false);
+                      }}
+                      className="truncate"
+                    >
+                      {item.title}
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+
+                {recentPosts.length > 0 && (
+                  <CommandGroup heading="Recent posts">
+                    {recentPosts.map((item) => (
+                      <CommandItem
+                        key={item.url}
+                        onSelect={() => {
+                          window.location.href = item.url;
+                          setOpen(false);
+                        }}
+                        className="truncate"
+                      >
+                        {item.title}
+                      </CommandItem>
+                    ))}
+                  </CommandGroup>
+                )}
+              </>
             ) : (
               // Display search results when a query is present
               <>
