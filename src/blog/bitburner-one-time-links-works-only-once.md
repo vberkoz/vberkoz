@@ -167,3 +167,4 @@ If you need a fast and practical way to share a secret without leaving it in cha
 * ["Key in the URL": Why Bitburner Can't Read Your Message](/posts/key-in-the-url-why-bitburner-cant-read-your-message)
 * [Client-Side AES-256-GCM in Bitburner: Encryption in Your Browser](/posts/client-side-aes-256-gcm-bitburner-encryption-in-your-browser)
 * [Password + URL Key: Defense-in-Depth in Bitburner](/posts/password-plus-url-key-defense-in-depth-bitburner)
+* [Expiration Timers in Bitburner: 1h vs 6h vs 24h (Which to Choose)](/posts/expiration-timers-in-bitburner-1h-vs-6h-vs-24h-which-to-choose)

@@ -213,3 +213,4 @@ If you are sharing sensitive data, take the extra step and set a password. If yo
 * [Bitburner One-Time Links: What “Works Only Once” Really Means](/posts/bitburner-one-time-links-works-only-once)
 * ["Key in the URL": Why Bitburner Can't Read Your Message](/posts/key-in-the-url-why-bitburner-cant-read-your-message)
 * [Client-Side AES-256-GCM in Bitburner: Encryption in Your Browser](/posts/client-side-aes-256-gcm-bitburner-encryption-in-your-browser)
+* [Expiration Timers in Bitburner: 1h vs 6h vs 24h (Which to Choose)](/posts/expiration-timers-in-bitburner-1h-vs-6h-vs-24h-which-to-choose)
