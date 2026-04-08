@@ -207,3 +207,5 @@ If you care about keeping secrets out of server logs and databases, browser encr
 * ["Key in the URL": Why Bitburner Can't Read Your Message](/posts/key-in-the-url-why-bitburner-cant-read-your-message)
 * [Password + URL Key: Defense-in-Depth in Bitburner](/posts/password-plus-url-key-defense-in-depth-bitburner)
 * [Expiration Timers in Bitburner: 1h vs 6h vs 24h (Which to Choose)](/posts/expiration-timers-in-bitburner-1h-vs-6h-vs-24h-which-to-choose)
+* [The Hidden Risk of Copy-Pasting Passwords Into Chat Apps](/posts/hidden-risk-of-copy-pasting-passwords-into-chat-apps)
+* [The Referrer Problem: How Secret URLs Can Leak (And How to Avoid It)](/posts/referrer-problem-secret-urls-can-leak-and-how-to-avoid-it)
