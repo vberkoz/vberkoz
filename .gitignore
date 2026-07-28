@@ -1,25 +1,43 @@
-# build output
+# generated build output
 dist/
-# generated types
+
+# framework and tool caches
 .astro/
+.cache/
+.vite/
+.parcel-cache/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+
+# test output
+coverage/
+.nyc_output/
 
 # dependencies
 node_modules/
 
 # logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
 # environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# OS metadata
 .DS_Store
+Thumbs.db
 
-# ide setting folder
+# transient editor and patch files
+*.swp
+*.swo
+*~
+
+# local IDE settings
 .idea/
 .vscode/

@@ -1,0 +1,13 @@
+const SITE_URL = "https://vberkoz.com";
+const SITE_NAME = "Vasyl Berkoz";
+const DEFAULT_PAGE_TITLE_SUFFIX = "Vasyl Berkoz";
+const GOOGLE_ANALYTICS_MEASUREMENT_ID = "G-HGPTWSRZT5";
+const SELF_HOSTED_ANALYTICS_SCRIPT_URL = "https://analytics.vberkoz.com/track.js";
+
+export {
+  DEFAULT_PAGE_TITLE_SUFFIX,
+  GOOGLE_ANALYTICS_MEASUREMENT_ID,
+  SELF_HOSTED_ANALYTICS_SCRIPT_URL,
+  SITE_NAME,
+  SITE_URL,
+};
