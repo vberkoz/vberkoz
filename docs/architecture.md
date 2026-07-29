@@ -64,7 +64,7 @@ Editable style sources. Third-party or precompiled styles live under `src/styles
 
 ### `scripts/`
 
-Stable executable adapters. `build.mjs`, `serve.mjs`, and `deploy.sh` are invoked through `package.json`; reusable build and application logic remains under `src/`.
+Stable executable adapters. `build.mjs`, `serve.mjs`, and `deploy.sh` are invoked through `package.json`; reusable build and application logic remains under `src/`. The current production deploy script publishes into an existing CloudFront distribution and S3 origin rather than provisioning new infrastructure.
 
 ### `infra/`
 

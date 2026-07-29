@@ -26,25 +26,15 @@ Resources:
         IgnorePublicAcls: true
         RestrictPublicBuckets: true
 
-  VBerkozBucketPolicy:
-    Type: AWS::S3::BucketPolicy
+  VBerkozOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
     Properties:
-      Bucket: !Ref VBerkozBucket
-      PolicyDocument:
-        Version: "2012-10-17"
-        Statement:
-          - Sid: AllowCloudFrontRead
-            Effect: Allow
-            Principal:
-              CanonicalUser: !GetAtt VBerkozOAI.S3CanonicalUserId
-            Action: s3:GetObject
-            Resource: !Sub "${VBerkozBucket.Arn}/*"
-
-  VBerkozOAI:
-    Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
-    Properties:
-      CloudFrontOriginAccessIdentityConfig:
-        Comment: !Sub "Access identity for ${DomainName}"
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-s3-oac"
+        Description: !Sub "Origin access control for ${DomainName}"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
 
   VBerkozCertificate:
     Type: AWS::CertificateManager::Certificate
@@ -88,8 +78,9 @@ Resources:
         Origins:
           - Id: VBerkozS3Origin
             DomainName: !GetAtt VBerkozBucket.RegionalDomainName
+            OriginAccessControlId: !Ref VBerkozOriginAccessControl
             S3OriginConfig:
-              OriginAccessIdentity: !Sub "origin-access-identity/cloudfront/${VBerkozOAI}"
+              OriginAccessIdentity: ""
         DefaultCacheBehavior:
           TargetOriginId: VBerkozS3Origin
           ViewerProtocolPolicy: redirect-to-https
@@ -117,6 +108,23 @@ Resources:
           AcmCertificateArn: !Ref VBerkozCertificate
           SslSupportMethod: sni-only
           MinimumProtocolVersion: TLSv1.2_2021
+
+  VBerkozBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref VBerkozBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${VBerkozBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${VBerkozDistribution}"
 
   VBerkozAliasRecord:
     Type: AWS::Route53::RecordSet

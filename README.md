@@ -9,8 +9,9 @@ Frontend-focused full-stack developer specializing in modern web applications. I
 
 ## Deployment
 
-This site is deployed with [`infra/cloudformation/site.yaml`](infra/cloudformation/site.yaml) and [`scripts/deploy.sh`](scripts/deploy.sh).
-The script uses `AWS_PROFILE` (default: `basil`) and syncs the generated `dist/` output into the stack's S3 bucket before creating a CloudFront invalidation.
+This site is published with [`scripts/deploy.sh`](scripts/deploy.sh).
+The script uses `AWS_PROFILE` (default: `basil`), resolves the existing production CloudFront distribution by the `vberkoz.com` alias, syncs the generated `dist/` output into that distribution's S3 origin bucket, and then creates a CloudFront invalidation.
+[`infra/cloudformation/site.yaml`](infra/cloudformation/site.yaml) is retained as infrastructure reference, but the production deploy path does not create new infra.
 
 Local builds use a custom Node generator:
 
