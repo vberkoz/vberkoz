@@ -555,7 +555,7 @@ a {
   padding: 0.27rem 0.52rem;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: #f8fafc;
+  background: transparent;
   color: #475569;
   font-family: var(--font-mono);
   font-size: 0.65rem;
@@ -630,7 +630,7 @@ a {
   justify-content: center;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
-  background: #f8fafc;
+  background: transparent;
 }
 
 .contact-row strong,
@@ -717,7 +717,7 @@ a {
 }
 
 .footer-inner {
-  min-height: 7rem;
+  min-height: 5.5rem;
   justify-content: space-between;
   gap: 2rem;
   color: var(--muted-foreground);
@@ -814,7 +814,7 @@ a {
   }
 
   .display-title {
-    font-size: clamp(2.65rem, 15vw, 4.2rem);
+    font-size: clamp(2.65rem, 15vw, 4rem);
   }
 
   .skill-grid {
