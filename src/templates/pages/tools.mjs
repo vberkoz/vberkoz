@@ -7,12 +7,13 @@ function renderToolsPage() {
     pathname: "/tools",
     ...toolsPage,
     content: `
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <section class="text-center space-y-4 mb-12 animate-slide-down">
-          <h1 class="text-4xl font-bold">Tools</h1>
-          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Online tools I created to help myself and others with daily tasks.</p>
+      <div class="page-shell">
+        <section class="page-header">
+          <p class="eyebrow">Independent products</p>
+          <h1 class="page-title">Small tools, carefully made.</h1>
+          <p class="page-intro">Focused utilities for extracting, transforming, cleaning, and safely sharing information on the web.</p>
         </section>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 animate-slide-up">
+        <div class="work-grid">
           ${toolsPage.items.map(renderToolCard).join("")}
         </div>
       </div>

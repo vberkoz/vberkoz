@@ -15,28 +15,21 @@ function renderBlogArchivePage(posts) {
       type: "website",
     },
     content: `
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <section class="text-center space-y-4 mb-12 animate-slide-down">
-          <h1 class="text-4xl font-bold">Blog</h1>
-          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Thoughts, tutorials and insights on web development and technology.</p>
+      <div class="page-shell">
+        <section class="page-header">
+          <p class="eyebrow">Notes from the work</p>
+          <h1 class="page-title">Practical writing for modern web developers.</h1>
+          <p class="page-intro">Tutorials and field notes on frontend architecture, serverless systems, security, and product delivery.</p>
         </section>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="post-grid">
           ${posts
             .map(
               (post) => `
-                <article class="overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm">
-                  <div class="flex flex-col md:flex-row grow">
-                    <div class="flex flex-col px-6 py-6 grow">
-                      <div class="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
-                        <span>${escapeHtml(post.formattedDate)}</span>
-                        <span>${escapeHtml(post.readTime)}</span>
-                      </div>
-                      <div class="flex flex-col justify-between grow">
-                        <h2 class="w-fit text-xl font-semibold mb-2 hover:underline"><a href="/posts/${escapeAttr(post.slug)}/">${escapeHtml(post.frontmatter.title)}</a></h2>
-                        <p class="text-muted-foreground line-clamp-3">${escapeHtml(post.frontmatter.description)}</p>
-                      </div>
-                    </div>
-                  </div>
+                <article class="post-card">
+                  <p class="card-meta">${escapeHtml(post.formattedDate)} · ${escapeHtml(post.readTime)}</p>
+                  <h2 class="card-title"><a href="/posts/${escapeAttr(post.slug)}/">${escapeHtml(post.frontmatter.title)}</a></h2>
+                  <p class="card-description">${escapeHtml(post.frontmatter.description)}</p>
+                  <a class="post-link" href="/posts/${escapeAttr(post.slug)}/">Read article →</a>
                 </article>`
             )
             .join("")}

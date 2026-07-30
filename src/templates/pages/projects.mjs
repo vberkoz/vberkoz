@@ -7,12 +7,13 @@ function renderProjectsPage() {
     pathname: "/projects",
     ...projectsPage,
     content: `
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <section class="text-center space-y-4 mb-12">
-          <h1 class="text-4xl font-bold">Projects</h1>
-          <p class="text-xl text-muted-foreground max-w-2xl mx-auto">A selection of projects I've worked on throughout my career.</p>
+      <div class="page-shell">
+        <section class="page-header">
+          <p class="eyebrow">Selected work</p>
+          <h1 class="page-title">Products built to work in the real world.</h1>
+          <p class="page-intro">A selection of web and mobile products across logistics, healthcare, finance, security, and e-commerce.</p>
         </section>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="work-grid">
           ${projectsPage.items.map(renderProjectCard).join("")}
         </div>
       </div>

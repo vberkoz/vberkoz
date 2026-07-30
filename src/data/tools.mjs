@@ -1,7 +1,7 @@
 const toolsPage = {
-  title: "Tools | Vasyl Berkoz",
+  title: "Tools",
   description: "Explore a selection of tools by Vasyl Berkoz.",
-  keywords: "Vasyl Berkoz, Tools, TextCase, TextClean, Bitburner, TextToSite",
+  keywords: "Vasyl Berkoz, Tools, ExtractKit, TextCase, TextClean, Bitburner, TextToSite",
   seo: {
     title: "Tools | Vasyl Berkoz",
     description:
@@ -11,6 +11,16 @@ const toolsPage = {
   items: [
     {
       id: 0,
+      title: "ExtractKit",
+      liveUrl: "https://extractkit.vberkoz.com/",
+      sourceUrl: "https://github.com/vberkoz/extractkit",
+      description: "Turn text, web pages, and PDFs into structured JSON to validate extraction workflows before building them",
+      technologies: ["TypeScript", "AWS Lambda", "Bedrock", "Textract", "S3", "CloudFront"],
+      role: "Full-Stack Developer",
+      year: "2026",
+    },
+    {
+      id: 1,
       title: "TextCase",
       liveUrl: "https://textcase.vberkoz.com/",
       sourceUrl: "https://github.com/vberkoz/textcase",
@@ -20,7 +30,7 @@ const toolsPage = {
       year: "2025",
     },
     {
-      id: 1,
+      id: 2,
       title: "TextClean",
       liveUrl: "https://textclean.vberkoz.com/",
       sourceUrl: "https://github.com/vberkoz/textclean",
@@ -30,7 +40,7 @@ const toolsPage = {
       year: "2025",
     },
     {
-      id: 2,
+      id: 3,
       title: "Bitburner",
       liveUrl: "https://bitburner.vberkoz.com/",
       sourceUrl: "https://github.com/vberkoz/bitburner",
@@ -40,7 +50,7 @@ const toolsPage = {
       year: "2025",
     },
     {
-      id: 3,
+      id: 4,
       title: "TextToSite",
       liveUrl: "https://texttosite.vberkoz.com/",
       sourceUrl: "https://github.com/vberkoz/texttosite",

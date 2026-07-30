@@ -42,14 +42,14 @@ function renderSiteDocument({
           : cleanLink === "/blog"
             ? activePath === "/blog" || activePath.startsWith("/blog/") || activePath.startsWith("/posts/")
             : activePath === cleanLink || activePath.startsWith(`${cleanLink}/`);
-      return `<a href="${link.href}" class="text-sm font-medium transition-colors hover:text-primary relative py-2 ${active ? "text-primary" : "text-muted-foreground"}">${escapeHtml(link.label)}${active ? '<span class="absolute inset-x-0 -bottom-px h-px bg-primary"></span>' : ""}</a>`;
+      return `<a href="${link.href}" class="nav-link"${active ? ' aria-current="page"' : ""}>${escapeHtml(link.label)}</a>`;
     })
     .join("");
 
   const social = socialLinks
     .map(
       (link) =>
-        `<a href="${link.href}" target="_blank" rel="noopener noreferrer" class="text-muted-foreground hover:text-foreground transition-colors" aria-label="${escapeAttr(link.label)}">${renderIcon(link.icon, "h-5 w-5")}</a>`
+        `<a href="${link.href}" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="${escapeAttr(link.label)}">${renderIcon(link.icon, "h-4 w-4")}</a>`
     )
     .join("");
 
@@ -60,6 +60,9 @@ function renderSiteDocument({
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content="custom-static-generator">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <title>${escapeHtml(title)} | ${DEFAULT_PAGE_TITLE_SUFFIX}</title>
     <meta name="description" content="${escapeAttr(description)}">
     <meta name="keywords" content="${escapeAttr(keywords)}">
@@ -73,16 +76,10 @@ function renderSiteDocument({
     <meta name="twitter:title" content="${escapeAttr(seo.title ?? title)}">
     <meta name="twitter:description" content="${escapeAttr(seo.description ?? description)}">
     <link rel="canonical" href="${escapeAttr(canonicalUrl)}">
-    <script>
-      (function() {
-        const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-        document.documentElement.classList.toggle('dark', !!(mq && mq.matches));
-      })();
-    </script>
+    <link rel="stylesheet" href="/styles/tailwind-runtime.css">
     <link rel="preload" href="/styles/global.css" as="style">
     <link rel="stylesheet" href="/styles/global.css">
     ${includeMarkdownCss ? '<link rel="stylesheet" href="/styles/markdown.css">' : ""}
-    <link rel="stylesheet" href="/styles/tailwind-runtime.css">
     ${headScripts}
     <script>
       document.addEventListener('DOMContentLoaded', function () {
@@ -99,6 +96,7 @@ function renderSiteDocument({
         const setOpen = (isOpen) => {
           panel.hidden = !isOpen;
           button.setAttribute('aria-expanded', String(isOpen));
+          button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
           openIcon.hidden = isOpen;
           closeIcon.hidden = !isOpen;
           body.classList.toggle('no-scroll', isOpen);
@@ -125,26 +123,22 @@ function renderSiteDocument({
       });
     </script>
   </head>
-  <body class="${escapeAttr(bodyClass)} antialiased">
+  <body class="${escapeAttr(bodyClass)}">
     <div class="relative flex min-h-screen w-full flex-col">
-      <header class="fixed w-full backdrop-blur-sm bg-background/80 border-b z-50" data-mobile-nav>
-        <nav class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Global">
-          <div class="flex">
-            <a href="/" class="-m-1.5 p-1.5 flex items-center">
-              <span class="sr-only">${SITE_NAME}</span>
-              <span class="text-xl font-semibold">${SITE_NAME}</span>
-            </a>
-          </div>
+      <header class="site-header" data-mobile-nav>
+        <nav class="site-nav" aria-label="Global">
+          <a href="/" class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>${SITE_NAME}</span>
+          </a>
 
-          <div class="hidden lg:flex lg:gap-x-8">${nav}</div>
+          <div class="desktop-nav">${nav}</div>
 
-          <div class="hidden lg:flex items-center space-x-6">
-            ${social}
-          </div>
+          <div class="social-nav">${social}</div>
 
           <button
             type="button"
-            class="inline-flex items-center justify-center rounded-md p-4 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:hidden"
+            class="menu-button"
             aria-controls="${mobileMenuId}"
             aria-expanded="false"
             aria-label="Open menu"
@@ -154,34 +148,21 @@ function renderSiteDocument({
             <span data-mobile-nav-close hidden>${renderIcon("x", "h-6 w-6")}</span>
           </button>
         </nav>
-        <div id="${mobileMenuId}" class="border-t bg-background/95 backdrop-blur-sm lg:hidden" hidden data-mobile-nav-panel>
-          <div class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-6">
-            <nav class="flex flex-col gap-4" aria-label="Mobile">
-              ${nav
-                .replaceAll('class="text-sm font-medium transition-colors hover:text-primary relative py-2 ', 'class="text-base font-medium transition-colors hover:text-primary relative py-2 ')
-                .replaceAll('absolute inset-x-0 -bottom-px h-px bg-primary', 'absolute inset-x-0 -bottom-px h-px bg-primary')}
-            </nav>
-            <div class="flex items-center space-x-6">
-              ${social}
-            </div>
+        <div id="${mobileMenuId}" class="mobile-panel" hidden data-mobile-nav-panel>
+          <div class="mobile-panel-inner">
+            <nav class="mobile-links" aria-label="Mobile">${nav}</nav>
+            <div class="social-nav">${social}</div>
           </div>
         </div>
       </header>
-      <main class="site-main flex-1">${content}</main>
-      <footer class="border-t bg-muted/40 mt-auto">
-        <div class="max-w-7xl mx-auto py-12 px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row items-center justify-between">
-            <div class="flex flex-col items-center md:items-start">
-              <p class="text-muted-foreground text-sm">
-                &copy; ${new Date().getFullYear()} Vasyl Berkoz. All rights reserved.
-                <a href="/privacy-policy" class="hover:text-foreground transition-colors underline" aria-label="Privacy Policy">
-                  Privacy Policy
-                </a>
-              </p>
-            </div>
-            <div class="flex space-x-6 mt-4 md:mt-0">
-              ${social}
-            </div>
+      <main class="site-main">${content}</main>
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-copy">&copy; ${new Date().getFullYear()} Vasyl Berkoz. Built for the open web.</p>
+          <div class="footer-links">
+            <a href="/privacy-policy">Privacy</a>
+            <a href="mailto:vberkoz@gmail.com">Email</a>
+            <a href="https://github.com/vberkoz" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </footer>
