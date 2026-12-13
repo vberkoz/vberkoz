@@ -7,13 +7,13 @@ function renderToolsPage() {
     pathname: "/tools",
     ...toolsPage,
     content: `
-      <div class="page-shell">
-        <section class="page-header">
+      <div class="page">
+        <section class="section-heading">
           <p class="eyebrow">Independent products</p>
-          <h1 class="page-title">Small tools, carefully made.</h1>
-          <p class="page-intro">Focused utilities for extracting, transforming, cleaning, and safely sharing information on the web.</p>
+          <h1>Small tools, carefully made.</h1>
+          <p class="section-copy">Focused utilities for extracting, transforming, cleaning, and safely sharing information on the web.</p>
         </section>
-        <div class="work-grid">
+        <div class="cards-grid">
           ${toolsPage.items.map(renderToolCard).join("")}
         </div>
       </div>

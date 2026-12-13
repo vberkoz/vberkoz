@@ -51,7 +51,6 @@ function renderMarkdownBlocks(markdown) {
 
     const fenceMatch = trimmed.match(/^```(\w+)?\s*$/);
     if (fenceMatch) {
-      const lang = fenceMatch[1] ? ` class="language-${escapeAttr(fenceMatch[1])}"` : "";
       const codeLines = [];
       i += 1;
       while (i < lines.length && !lines[i].trim().startsWith("```")) {
@@ -59,7 +58,7 @@ function renderMarkdownBlocks(markdown) {
         i += 1;
       }
       if (i < lines.length) i += 1;
-      blocks.push(`<pre><code${lang}>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+      blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
       continue;
     }
 

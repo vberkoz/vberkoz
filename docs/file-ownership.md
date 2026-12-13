@@ -23,8 +23,7 @@ Only `content/`, `public/`, `src/`, `scripts/`, `infra/`, and `docs/` should mat
 | `src/templates/components/` | Shared view fragments | Cards, icons, reusable markup pieces | Route planning |
 | `src/templates/pages/` | Route-specific HTML composition | Page templates for home, post archive, projects, contact, tools, static pages | Filesystem reads/writes |
 | `src/lib/` | Pure reusable helpers | Date formatting, slug logic, HTML escaping | Build orchestration |
-| `src/styles/` | Authored styles | Global and Markdown styles | Built CSS artifacts |
-| `src/styles/vendor/` | Intentionally checked-in vendor CSS | Updating documented vendored assets | Hand-authored site styles if a normal source file would work |
+| `src/templates/` | Semantic, classless HTML templates | Page and component markup | CSS or filesystem writes |
 | `scripts/` | Stable executable entry points | Build, preview, deploy, content-check wrappers | Large reusable business logic |
 | `infra/` | Deployment infrastructure | CloudFormation and future infra definitions | Site templates or content |
 | `docs/` | Repo operating knowledge | Architecture, ownership, migration notes | Deployed site pages unless explicitly wired in |

@@ -10,13 +10,10 @@ function renderPrivacyPolicyPage(frontmatter, htmlContent) {
       ...frontmatter.seo,
       type: frontmatter.seo?.type ?? "article",
     },
-    includeMarkdownCss: true,
     content: `
-      <div class="px-4 sm:px-6 max-w-3xl mx-auto py-16 animate-fade-in">
-        <div class="prose prose-lg max-w-none prose-p:mb-6">
-          ${htmlContent}
-        </div>
-      </div>
+      <article class="panel article-shell">
+        ${htmlContent}
+      </article>
     `,
   });
 }

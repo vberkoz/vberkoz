@@ -26,5 +26,4 @@ This repository uses a small set of naming rules so humans and AI agents can sea
 - The public archive route stays `/blog` even though the content type is called `post`. This preserves the current public navigation and avoids mixing route migration work into ordinary content edits.
 - Individual article routes stay `/posts/<slug>/`. The repo deliberately separates the archive route name from the entry route name.
 - Existing post filenames double as published slugs and are intentionally stable. Do not rename them unless the task explicitly includes redirects or URL migration.
-- `src/styles/vendor/tailwind-utilities.css` keeps the vendor-oriented filename because it is an intentionally checked-in third-party style artifact, not hand-authored site CSS.
 - `public/google6b40ddc8b583d931.html` keeps the provider-issued filename because external verification depends on it.

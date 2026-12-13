@@ -15,21 +15,21 @@ function renderBlogArchivePage(posts) {
       type: "website",
     },
     content: `
-      <div class="page-shell">
-        <section class="page-header">
+      <div class="page">
+        <section class="section-heading">
           <p class="eyebrow">Notes from the work</p>
-          <h1 class="page-title">Practical writing for modern web developers.</h1>
-          <p class="page-intro">Tutorials and field notes on frontend architecture, serverless systems, security, and product delivery.</p>
+          <h1>Practical writing for modern web developers.</h1>
+          <p class="section-copy">Tutorials and field notes on frontend architecture, serverless systems, security, and product delivery.</p>
         </section>
-        <div class="post-grid">
+        <div class="cards-grid blog-grid">
           ${posts
             .map(
               (post) => `
-                <article class="post-card">
-                  <p class="card-meta">${escapeHtml(post.formattedDate)} · ${escapeHtml(post.readTime)}</p>
-                  <h2 class="card-title"><a href="/posts/${escapeAttr(post.slug)}/">${escapeHtml(post.frontmatter.title)}</a></h2>
-                  <p class="card-description">${escapeHtml(post.frontmatter.description)}</p>
-                  <a class="post-link" href="/posts/${escapeAttr(post.slug)}/">Read article →</a>
+                <article class="panel info-card">
+                  <p class="eyebrow">${escapeHtml(post.formattedDate)} · ${escapeHtml(post.readTime)}</p>
+                  <h2><a href="/posts/${escapeAttr(post.slug)}/">${escapeHtml(post.frontmatter.title)}</a></h2>
+                  <p>${escapeHtml(post.frontmatter.description)}</p>
+                  <a href="/posts/${escapeAttr(post.slug)}/">Read article</a>
                 </article>`
             )
             .join("")}

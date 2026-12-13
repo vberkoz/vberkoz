@@ -1,19 +1,6 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import {
-  GENERATED_SITE_DIR,
-  PUBLIC_ASSETS_DIR,
-  STYLES_SOURCE_DIR,
-} from "../config/paths.mjs";
-
-const GENERATED_STYLE_FILES = [
-  { source: path.join(STYLES_SOURCE_DIR, "global.css"), target: "styles/global.css" },
-  { source: path.join(STYLES_SOURCE_DIR, "markdown.css"), target: "styles/markdown.css" },
-  {
-    source: path.join(STYLES_SOURCE_DIR, "vendor", "tailwind-utilities.css"),
-    target: "styles/tailwind-runtime.css",
-  },
-];
+import { GENERATED_SITE_DIR, PUBLIC_ASSETS_DIR } from "../config/paths.mjs";
 
 async function resetGeneratedSiteDirectory() {
   await rm(GENERATED_SITE_DIR, { recursive: true, force: true });
@@ -22,12 +9,6 @@ async function resetGeneratedSiteDirectory() {
 
 async function copyStaticSourceFiles() {
   await cp(PUBLIC_ASSETS_DIR, GENERATED_SITE_DIR, { recursive: true });
-
-  for (const generatedStyleFile of GENERATED_STYLE_FILES) {
-    const destination = path.join(GENERATED_SITE_DIR, generatedStyleFile.target);
-    await mkdir(path.dirname(destination), { recursive: true });
-    await cp(generatedStyleFile.source, destination);
-  }
 }
 
 async function writeGeneratedFile(file) {
@@ -43,7 +24,6 @@ async function writeGeneratedFiles(files) {
 }
 
 export {
-  GENERATED_STYLE_FILES,
   copyStaticSourceFiles,
   resetGeneratedSiteDirectory,
   writeGeneratedFile,

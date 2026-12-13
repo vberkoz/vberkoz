@@ -52,7 +52,7 @@ Use this quick routing rule:
 - `src/lib/` — framework-independent shared helpers
 - `src/render/` — transformations such as Markdown to HTML
 - `src/templates/` — focused page, component, and layout templates that produce final HTML
-- `src/styles/` — source styles
+- `src/templates/` — semantic, classless HTML templates
 - `scripts/` — stable build, preview, and deploy entry points
 - `infra/` — deployment infrastructure definitions
 - `docs/` — architecture, operating notes, and planning documents

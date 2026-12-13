@@ -5,7 +5,7 @@ This document explains how the site is built. For the faster "where should I edi
 ## Build flow
 
 ```text
-content/ + src/config/ + src/data/ + src/styles/ + public/
+content/ + src/config/ + src/data/ + public/
                        |
                        v
                 scripts/build.mjs
@@ -58,10 +58,6 @@ Source-to-source transformations. Markdown parsing belongs here; future renderer
 
 Pure HTML composition organized into `layouts/`, reusable `components/`, and one module per page or page family under `pages/`. `index.mjs` is the stable public export surface.
 
-### `src/styles/`
-
-Editable style sources. Third-party or precompiled styles live under `src/styles/vendor/`; generated build output belongs in `dist/`, not beside source CSS.
-
 ### `scripts/`
 
 Stable executable adapters. `build.mjs`, `serve.mjs`, and `deploy.sh` are invoked through `package.json`; reusable build and application logic remains under `src/`. The current production deploy script publishes into an existing CloudFront distribution and S3 origin rather than provisioning new infrastructure.
@@ -102,12 +98,11 @@ scripts/build.mjs
 
 | Path | Classification | Git policy |
 | --- | --- | --- |
-| `dist/` | Generated HTML, CSS, XML, and copied assets produced by `scripts/build.mjs` | Ignored; safe to delete and rebuild |
+| `dist/` | Generated HTML, XML, and copied assets produced by `scripts/build.mjs` | Ignored; safe to delete and rebuild |
 | `.astro/`, `.vite/`, `.cache/` | Framework and tool caches | Ignored; safe to delete |
 | `node_modules/` | Installed dependencies | Ignored; recreate with `npm ci` |
 | `.DS_Store`, `Thumbs.db`, logs, editor swap files | Local transient metadata | Ignored; safe to delete |
 | `package-lock.json` | npm-generated dependency lock | Intentionally checked in as reproducible-install source of truth |
-| `src/styles/vendor/tailwind-utilities.css` | Precompiled Tailwind utility bundle | Intentionally checked in until a reproducible Tailwind compilation step is restored |
 | `public/google6b40ddc8b583d931.html` | Provider-issued site verification asset | Intentionally checked in and copied unchanged to `dist/` |
 
 No generated output should be written outside `dist/`. Vendored or provider-issued files that must be retained belong under an explicitly named source directory and must be listed in this policy.

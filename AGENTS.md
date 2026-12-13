@@ -20,7 +20,7 @@ If you are new to the repo, you should be able to orient in under 5 minutes by r
 - `src/render/` owns pure source-to-source transforms such as Markdown rendering and sitemap generation.
 - `src/templates/` owns pure HTML composition for layouts, components, and individual page families.
 - `src/lib/` owns reusable side-effect-free helpers.
-- `src/styles/` owns editable source styles; `src/styles/vendor/` is reserved for intentionally checked-in vendor CSS.
+- `src/templates/` owns semantic, classless HTML composition.
 - `scripts/` exposes stable entry points for build, preview, content validation, and deploy.
 - `infra/` owns deployment infrastructure definitions.
 - `docs/` explains the repo; it is not deployed unless the build is explicitly taught to do that.
@@ -60,7 +60,7 @@ If you are new to the repo, you should be able to orient in under 5 minutes by r
 - Add a page template in `src/templates/pages/` if it owns route-specific HTML.
 - Add layout chrome in `src/templates/layouts/` and shared fragments in `src/templates/components/`.
 - Add build orchestration in `src/build/` only when the change truly involves reading sources, planning outputs, or writing files.
-- Add source styles in `src/styles/`.
+- Keep presentation out of templates; the generated site intentionally ships without CSS.
 - Add executable wrappers in `scripts/`; keep reusable logic in `src/`.
 
 ## Edit rules
